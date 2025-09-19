@@ -1,13 +1,21 @@
 import { Injectable } from "@angular/core";
-import { InvestmentDataInput } from "./investment-data.model";
+import {
+  InvestmentDataInput,
+  InvestmentResults,
+} from "./investment-data.model";
 
 @Injectable({
   providedIn: "root",
 })
 export class CalculatorService {
+  results!: InvestmentResults[];
   constructor() {}
 
-  getResult(data: InvestmentDataInput) {
+  getResult() {
+    return this.results;
+  }
+
+  postResult(data: InvestmentDataInput) {
     const annualData = [];
     let investmentValue = data.initial;
 
@@ -25,7 +33,7 @@ export class CalculatorService {
         totalAmountInvested: data.initial + data.annual * year,
       });
     }
-
-    return annualData;
+    this.results = annualData;
+    console.log(this.results);
   }
 }

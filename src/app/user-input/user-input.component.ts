@@ -1,6 +1,7 @@
-import { Component } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { InvestmentDataInput } from "../investment-data.model";
+import { CalculatorService } from "../calculator.service";
 
 @Component({
   selector: "app-user-input",
@@ -14,6 +15,14 @@ export class UserInputComponent {
   annual: number = 0;
   return: number = 0;
   duration: number = 0;
+  private calculatorService = inject(CalculatorService);
 
-  calculate() {}
+  calculate() {
+    this.calculatorService.postResult({
+      initial: this.initial,
+      annual: this.annual,
+      duration: this.duration,
+      return: this.return,
+    });
+  }
 }
